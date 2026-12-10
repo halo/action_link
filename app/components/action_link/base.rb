@@ -8,7 +8,6 @@ module ActionLink
 
     # Authorization
     option :current_user # User passed to the policy
-    option :policy_library, as: :manual_policy_library, default: -> {}
     option :policy_subject, as: :manual_policy_subject, default: -> {} # Record passed to the policy
 
     # Visualization
@@ -24,7 +23,6 @@ module ActionLink
     option :url, default: -> {}
 
     def permission?
-      # TODO: use allowed? in ActionPolicy
       _policy.public_send(:"#{_action}?")
     end
 
@@ -120,25 +118,7 @@ module ActionLink
         raise("Expected a policy subject #{self}")
     end
 
-    def _policy_library
-      manual_policy_library || :auto
-    end
-
     def _policy
-      if (_policy_library == :auto && defined?(::ActionPolicy)) || _policy_library == :action_policy
-        _policy_from_action_policy
-      elsif (_policy_library == :auto && defined?(::Pundit)) || _policy_library == :pundit
-        _policy_from_pundit
-      else
-        raise 'Implement me in a sane way, once it is actually needed'
-      end
-    end
-
-    def _policy_from_action_policy
-      ::ActionPolicy.lookup(_policy_subject).new(_policy_subject, user: current_user)
-    end
-
-    def _policy_from_pundit
       ::Pundit.policy!(current_user, _policy_subject)
     end
   end

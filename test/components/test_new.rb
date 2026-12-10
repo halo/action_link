@@ -8,7 +8,7 @@ class SpeedModel
   include ActiveModel::API
 end
 
-class RocketModelPolicy < ActionPolicy::Base
+class RocketModelPolicy < ApplicationPolicy
   def new?
     user == :yes
   end

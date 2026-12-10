@@ -8,7 +8,7 @@ class MarkerModel
   include ActiveModel::API
 end
 
-class PencilModelPolicy < ActionPolicy::Base
+class PencilModelPolicy < ApplicationPolicy
   def create?
     user == :yes
   end

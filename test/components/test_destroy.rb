@@ -8,7 +8,7 @@ class TreeModel
   include ActiveModel::API
 end
 
-class HouseModelPolicy < ActionPolicy::Base
+class HouseModelPolicy < ApplicationPolicy
   def destroy?
     user == :yes
   end

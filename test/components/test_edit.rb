@@ -8,7 +8,7 @@ class BottleModel
   include ActiveModel::API
 end
 
-class ShelfModelPolicy < ActionPolicy::Base
+class ShelfModelPolicy < ApplicationPolicy
   def edit?
     user == :yes
   end

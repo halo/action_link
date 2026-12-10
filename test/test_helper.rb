@@ -43,7 +43,16 @@ require 'view_component/test_helpers'
 require 'view_component/test_case'
 require_relative 'application_test'
 require 'active_model'
-require 'action_policy'
+require 'pundit'
+
+class ApplicationPolicy
+  attr_reader :user, :record
+
+  def initialize(user, record)
+    @user = user
+    @record = record
+  end
+end
 
 # Now we can load this very gem
 

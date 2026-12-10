@@ -16,7 +16,7 @@ class RedModel
   include ActiveModel::API
 end
 
-class OrangeModelPolicy < ActionPolicy::Base
+class OrangeModelPolicy < ApplicationPolicy
   def show?
     user == :yes
   end
