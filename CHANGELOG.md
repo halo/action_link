@@ -1,3 +1,7 @@
+## [2.0.0] - 2026-12-10
+
+- Remove `ActionPolicy` support and the `policy_library` option (Pundit is now used directly)
+
 ## [1.1.7] - 2026-11-06
 
 - Add `multiple` option to `ActionLink::New` with plus-plus icon
