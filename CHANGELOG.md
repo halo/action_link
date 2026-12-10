@@ -1,6 +1,7 @@
 ## [2.0.0] - 2026-12-10
 
 - Remove `ActionPolicy` support and the `policy_library` option (Pundit is now used directly)
+- Add `ActionLink::Compare` link type with compare icon
 
 ## [1.1.7] - 2026-11-06
 
