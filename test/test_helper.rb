@@ -2,6 +2,7 @@
 
 # First, build and boot a Rails application
 
+require 'action_view'
 require 'view_component/engine'
 class MyApplication < Rails::Application
 end
@@ -24,7 +25,7 @@ end
 
 require 'view_component/base'
 require 'action_controller/test_case'
-ViewComponent::Base.config.view_component_path = File.expand_path('../app/components', __dir__)
+ViewComponent::Base.config.generate.path = File.expand_path('../app/components', __dir__)
 
 # Third, initialize the ActionLink gem
 
