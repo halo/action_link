@@ -1,9 +1,13 @@
+## [2.1.0] - 2026-12-11
+
+- Replace IcoMoon workflow with raw `icons/*.svg` → `bin/icons` (`fantasticon`) WOFF2 font pipeline
+- Add `circle: false` option for uncircled ("naked") icons across all link types
+- Support symbol/string `icon:` overrides and omit leading space when rendering icon-only links
+
 ## [2.0.0] - 2026-12-10
 
 - Remove `ActionPolicy` support and the `policy_library` option (Pundit is now used directly)
 - Add `ActionLink::Compare` link type with compare icon
-- Replace IcoMoon workflow with raw `icons/*.svg` → `bin/icons` (`fantasticon`) WOFF2 font pipeline
-- Add `circle: false` option for uncircled ("naked") icons and support symbol/string `icon:` overrides
 
 ## [1.1.7] - 2026-11-06
 
