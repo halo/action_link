@@ -1,0 +1,7 @@
+{
+  "name": "action_link",
+  "private": true,
+  "devDependencies": {
+    "fantasticon": "^4.1.0"
+  }
+}

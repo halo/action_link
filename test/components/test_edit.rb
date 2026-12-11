@@ -74,4 +74,40 @@ class TestEdit < ApplicationTest
     HTML
     assert_equal(expected_html, ouput.to_html)
   end
+
+  def test_circle_false
+    model = ShelfModel.new
+    current_user = :yes
+
+    component = ActionLink::Edit.new(url: :home, model:, current_user:, circle: false)
+    output = render_inline(component)
+
+    expected_html = <<~HTML.strip
+      <a title="Edit Shelf model" class="c-action-link" href="/home"><i class="o-acticon o-acticon--pencil"></i></a>
+    HTML
+    assert_equal(expected_html, output.to_html)
+  end
+
+  def test_circle_false_disallowed_without_content_renders_blank
+    model = ShelfModel.new
+    current_user = :no
+
+    component = ActionLink::Edit.new(url: :home, model:, current_user:, circle: false)
+    output = render_inline(component)
+
+    assert_equal('', output.to_html)
+  end
+
+  def test_custom_icon_override
+    model = ShelfModel.new
+    current_user = :yes
+
+    component = ActionLink::Edit.new(url: :home, model:, current_user:, icon: :eye)
+    output = render_inline(component)
+
+    expected_html = <<~HTML.strip
+      <a title="Edit Shelf model" class="c-action-link" href="/home"><i class="o-acticon o-acticon--eye"></i></a>
+    HTML
+    assert_equal(expected_html, output.to_html)
+  end
 end

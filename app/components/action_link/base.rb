@@ -12,6 +12,7 @@ module ActionLink
 
     # Visualization
     option :icon, default: -> {}
+    option :circle, default: -> { true }
 
     # The following options may vary for different subclasses.
     # Here, in the superclass, they're all defined as optional.
@@ -29,6 +30,24 @@ module ActionLink
     # Allows you to turn off the icon.
     def icon?
       icon != false
+    end
+
+    def circle?
+      circle != false
+    end
+
+    def icon_name
+      return icon.to_s if custom_icon?
+
+      default_icon_name
+    end
+
+    def custom_icon?
+      icon.is_a?(String) || icon.is_a?(Symbol)
+    end
+
+    def default_icon_name
+      circle? ? self.class::ICON : self.class::ICON_NAKED
     end
 
     def icon_tag(name)

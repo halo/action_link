@@ -1,0 +1,5 @@
+#!/usr/bin/env sh
+set -e
+
+mkdir -p app/assets/fonts/action_link app/assets/stylesheets/action_link
+./node_modules/.bin/fantasticon --config .fantasticonrc.cjs

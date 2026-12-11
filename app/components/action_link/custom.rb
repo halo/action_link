@@ -9,11 +9,17 @@ module ActionLink
       <% if permission? %>
       <%= link_to(url, **options) do %>
       <%= content %>
-      <% icon_tag :icon %>
+      <% if icon? && icon_name.present? %><%= ' ' if content.present? %><%= icon_tag icon_name %><% end %>
       <% end %>
       <% else %>
       <%= content %>
       <% end %>
     ERB
+
+    def icon_name
+      return icon.to_s if icon.is_a?(String) || icon.is_a?(Symbol)
+
+      nil
+    end
   end
 end

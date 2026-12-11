@@ -122,4 +122,17 @@ class TestShow < ApplicationTest
     HTML
     assert_equal(expected_html, output.to_html)
   end
+
+  def test_circle_false
+    model = OrangeModel.new
+    current_user = :yes
+
+    component = ActionLink::Show.new(url: [:sales, model], current_user:, circle: false)
+    output = render_inline(component)
+
+    expected_html = <<~HTML.strip
+      <a title="Show Orange model" class="c-action-link" href="/sales/orange_models/42"><i class="o-acticon o-acticon--chevron-right"></i></a>
+    HTML
+    assert_equal(expected_html, output.to_html)
+  end
 end

@@ -1,0 +1,3 @@
+allowBuilds:
+  es5-ext: false
+  ttf2woff2: false

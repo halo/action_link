@@ -77,4 +77,18 @@ class TestCompare < ApplicationTest
 
     assert_equal(expected_html, output.to_html)
   end
+
+  def test_circle_false
+    model = AppleModel.new
+    current_user = :yes
+
+    component = ActionLink::Compare.new(url: :home, model:, current_user:, circle: false)
+    output = render_inline(component)
+
+    expected_html = <<~HTML.strip
+      <a title="Compare Apple model" class="c-action-link" href="/home"><i class="o-acticon o-acticon--arrows-opposite"></i></a>
+    HTML
+
+    assert_equal(expected_html, output.to_html)
+  end
 end

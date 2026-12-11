@@ -114,4 +114,17 @@ class TestDestroy < ApplicationTest
     HTML
     assert_equal(expected_html, ouput.to_html)
   end
+
+  def test_circle_false
+    model = HouseModel.new
+    current_user = :yes
+
+    component = ActionLink::Destroy.new(url: :home, model:, current_user:, circle: false)
+    output = render_inline(component)
+
+    expected_html = <<~HTML.strip
+      <a title="Delete House model" class="c-action-link" data-confirm="Would you like to delete House model?" rel="nofollow" data-method="delete" href="/home"><i class="o-acticon o-acticon--times"></i></a>
+    HTML
+    assert_equal(expected_html, output.to_html)
+  end
 end

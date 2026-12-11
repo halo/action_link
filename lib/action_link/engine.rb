@@ -9,7 +9,10 @@ module ActionLink
     isolate_namespace ActionLink
 
     initializer 'action_link.assets' do |app|
-      app.config.assets.paths << Engine.root.join('app/stylesheets')
+      next unless app.config.respond_to?(:assets)
+
+      app.config.assets.paths << Engine.root.join('app/assets/fonts')
+      app.config.assets.paths << Engine.root.join('app/assets/stylesheets')
     end
 
     initializer 'action_link.vscode_snippets', group: :all do |app|

@@ -18,8 +18,18 @@ Here are some more examples of how to use the `ActionLink` gem in a Rails view:
 ```ruby
 # In Rails view
 = render ActionLink::Edit.new(url: [:edit, @post], current_user: current_user)
+= render ActionLink::Edit.new(url: [:edit, @post], current_user: current_user, circle: false)
 = render ActionLink::Destroy.new(url: [:destroy, @post], current_user: current_user)
 = render ActionLink::New.new(url: [:new, @post], current_user: current_user)
+```
+
+## Icons
+
+Source SVGs live in `icons/*.svg`. Rebuild the WOFF2 font and stylesheet with:
+
+```sh
+pnpm install
+bin/icons
 ```
 
 ## Installation

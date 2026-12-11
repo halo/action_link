@@ -3,14 +3,16 @@
 module ActionLink
   # An action link that indicates adding a new record.
   class New < Base
-    ICON = 'plus-circle'.freeze
-    ICON_MULTIPLE = 'plus-plus-circle'.freeze
+    ICON = 'plus-circle'
+    ICON_NAKED = 'plus'
+    ICON_MULTIPLE = 'plus-plus-circle'
+    ICON_MULTIPLE_NAKED = 'plus-plus'
 
     erb_template <<~ERB.gsub("\n", '')
       <% if permission? %>
       <%= link_to(url, **options) do %>
       <%= content %>
-      <% if icon? %><%= ' ' %><%= icon_tag icon_name %><% end %>
+      <% if icon? %><%= ' ' if content.present? %><%= icon_tag icon_name %><% end %>
       <% end %>
       <% else %>
       <%= content %>
@@ -31,11 +33,10 @@ module ActionLink
       super
     end
 
-    def icon_name
-      return ::ActionLink::New::ICON if associative
-      return ::ActionLink::New::ICON_MULTIPLE if multiple
+    def default_icon_name
+      return circle? ? ICON_MULTIPLE : ICON_MULTIPLE_NAKED if multiple && !associative
 
-      ::ActionLink::New::ICON
+      super
     end
   end
 end

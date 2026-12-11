@@ -77,4 +77,18 @@ class TestCreate < ApplicationTest
 
     assert_equal(expected_html, output.to_html)
   end
+
+  def test_circle_false
+    model = PencilModel.new
+    current_user = :yes
+
+    component = ActionLink::Create.new(url: :home, model:, current_user:, circle: false)
+    output = render_inline(component)
+
+    expected_html = <<~HTML.strip
+      <a title="Create Pencil model" class="c-action-link" rel="nofollow" data-method="post" href="/home"><i class="o-acticon o-acticon--plus"></i></a>
+    HTML
+
+    assert_equal(expected_html, output.to_html)
+  end
 end
